@@ -62,5 +62,5 @@ def test_calendar_consistency():
     for row in client.get("/analytics").json():
         counts[row["month"]]+=row["total"]
     m=client.get("/metrics").json()
-    assert len(expected)==29 and min(expected.values())>=100
+    assert sorted(expected) == [f"{y}-{m:02d}" for y in (2024,2025) for m in range(1,13)] and min(expected.values())>=100
     assert counts==expected and sum(counts.values())==m["training"]+m["testing"]

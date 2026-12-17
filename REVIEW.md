@@ -4,7 +4,11 @@
 
 The first pipeline read only 15 out of 67 files. Files in this mirror span unequal date ranges. Some cover weeks and others span years. Whole months could disappear before sampling. Plotting only the observed months made the gaps harder to see.
 
-The rebuild checks 67 files, skipping four by date metadata, and limits the calendar to January 2024 through May 2026 to allow publication time. Every normalized narrative gets a stable 128-bit hash. Keeping the lowest 100,000 hashes gives a reproducible sample without forcing equal monthly totals. Small products with fewer than 500 sampled cases are dropped. The code refuses to train from a rebuild with duplicates or fewer than 100 observations in any included month. This is a completeness check, not proof of representativeness.
+The rebuild checks 67 files, skipping four by date metadata, and limits the calendar to January 2024 through December 2025 to compare two complete calendar years. Every normalized narrative gets a stable 128-bit hash. Keeping the lowest 100,000 hashes gives a reproducible sample without forcing equal monthly totals. Small products with fewer than 500 sampled cases are dropped. The code refuses to train from a rebuild with duplicates or fewer than 100 observations in any included month. This is a completeness check, not proof of representativeness.
+
+## Why compare the fourth quarters?
+
+The earlier chart included a sharp fall in credit reporting narratives in early 2026. The cause remains unresolved. We excluded 2026 before retraining and use the same three months in both years. The official export covers all complaints, while the model needs published narratives. Follow credit_audit.csv from the full count through the eligible mirror rows to the deduplicated sample. The final column checks IDs, receipt dates and products. A high match rate does not establish that excluded cases resemble those retained.
 
 ## Why split by date?
 

@@ -33,9 +33,9 @@ table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:10px 5p
 <p id="range">Loading records…</p><div id="metrics" class="grid"></div>
 <div class="split"><article><h2>Monthly volume</h2><small>Published narratives · hover over a month for its count</small><div id="chart"></div><div class="note">Gray marks no observations. Orange marks the last included month. Publication delays can affect recent counts. Compare sample counts cautiously.</div></article>
 <article><h2>Most reported issues</h2><div id="issues"></div></article></div>
-<article style="margin-bottom:20px"><div class="line"><h2>What changed?</h2><small>January–March 2025 vs January–March 2026</small></div>
-<p id="shift"></p><div style="overflow:auto"><table><thead><tr><th>Product</th><th>2025 cases</th><th>2026 cases</th><th>2025 share</th><th>2026 share</th><th>Shift (pp)</th></tr></thead><tbody id="compare"></tbody></table></div>
-<small>Shares use the full sample in each quarter. A percentage point (pp) is the difference between two percentages. Changes in publication and reporting can affect both periods.</small></article>
+<article style="margin-bottom:20px"><div class="line"><h2>What changed?</h2><small>October–December 2024 vs October–December 2025</small></div>
+<p id="shift"></p><div style="overflow:auto"><table><thead><tr><th>Product</th><th>2024 cases</th><th>2025 cases</th><th>2024 share</th><th>2025 share</th><th>Shift (pp)</th></tr></thead><tbody id="compare"></tbody></table></div>
+<small>Shares use the full sample in each quarter. A percentage point (pp) is the difference between two percentages. Credit reporting moved in opposite directions. Official CFPB totals rose from 780,751 to 1,372,694 while sampled narratives fell from 7,969 to 5,581. Use this sample for case mix only. <a href="https://github.com/Elamathyy/complaintiq/blob/main/credit_audit.csv">Monthly audit</a></small></article>
 <article><div class="line"><h2>Product breakdown</h2><a id="download" download="monthly.csv">Export months ↓</a></div><div id="mix"></div></article>
 </section>
 <section hidden><small class="tag">TRIAGE WORKSPACE</small><h1>Try a case</h1><p>Use fictional text only. The server processes it without storing it.</p>
@@ -76,8 +76,8 @@ async function start(){
  }
  const count=d.reduce((s,r)=>s+r.total,0),yes=d.reduce((s,r)=>s+r.yes,0)
  const issues=group(d,'issue'),mix=group(d,'product')
- const quarter=year=>rows.filter(r=>r.month>=year+'-01'&&r.month<=year+'-03')
- const series=['2025','2026'].map(y=>new Map(group(quarter(y),'product')))
+ const quarter=year=>rows.filter(r=>r.month>=year+'-10'&&r.month<=year+'-12')
+ const series=['2024','2025'].map(y=>new Map(group(quarter(y),'product')))
  const totals=series.map(q=>[...q.values()].reduce((a,b)=>a+b,0))
  const changes=mix.map(([name])=>{
    const [a,b]=series.map(q=>q.get(name)||0)

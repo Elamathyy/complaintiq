@@ -23,7 +23,7 @@ COLUMNS = [
     "timely_response",
     "consumer_complaint_narrative",
 ]
-START, END = "2024-01", "2026-05"
+START, END = "2024-01", "2025-12"
 
 
 def validate(d, start=START, end=END, minimum=100):
@@ -47,6 +47,7 @@ def build():
     hashes = {}
     pool = pd.DataFrame()
     source = Counter()
+    credit = Counter()
     for n in SHARDS:
         name = f"complaints-{n:05}.parquet"
         if START > "2022-04" and name in HISTORICAL and expected.get(name) == HISTORICAL[name]:
@@ -90,6 +91,7 @@ def build():
             x.narrative = x.narrative.map(lambda t: " ".join(t.split()))
             x = x[x.narrative.str.len() >= 20].copy()
             source.update(x.date_received.str[:7])
+            credit.update(x.loc[x['product'].str.startswith('Credit reporting'), 'date_received'].str[:7])
             x["priority"] = x.narrative.map(
                 lambda t: hashlib.blake2b(
                     t.encode(), digest_size=16, person=b"complaintiq42"
@@ -114,7 +116,7 @@ def build():
     )
     counts = validate(d)
     pd.DataFrame(
-        {"eligible_before_dedup": pd.Series(source), "sample": counts}
+        {"eligible_before_dedup": pd.Series(source), "sample": counts, "mirror_credit_eligible": pd.Series(credit), "sample_credit": d.loc[d["product"].str.startswith("Credit reporting"),"date_received"].str[:7].value_counts()}
     ).sort_index().to_csv("coverage.csv", index_label="month")
     manifest.write_text("".join(f"{k} {v}\n" for k, v in hashes.items()))
     d.to_csv("data/rebuilt.csv", index=False)

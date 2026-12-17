@@ -1,82 +1,82 @@
 {
-  "cutoff": "2025-09-02",
-  "training": 79538,
-  "testing": 20051,
-  "baseline": 0.053679716860656035,
-  "macro_f1": 0.7549326177091362,
+  "cutoff": "2025-07-31",
+  "training": 79689,
+  "testing": 19936,
+  "baseline": 0.07140553441269432,
+  "macro_f1": 0.7288887086300149,
   "report": {
     "Checking or savings account": {
-      "precision": 0.7880220646178093,
-      "recall": 0.8003201280512204,
-      "f1-score": 0.7941234862021044,
-      "support": 2499.0
+      "precision": 0.7745830937320299,
+      "recall": 0.7946902654867256,
+      "f1-score": 0.7845078625509609,
+      "support": 1695.0
     },
     "Credit card": {
-      "precision": 0.761608623548922,
-      "recall": 0.7787197965239508,
-      "f1-score": 0.7700691678893313,
-      "support": 2359.0
+      "precision": 0.672316384180791,
+      "recall": 0.7550761421319797,
+      "f1-score": 0.7112970711297071,
+      "support": 1576.0
     },
     "Credit reporting or other personal consumer reports": {
-      "precision": 0.8862068965517241,
-      "recall": 0.873436650353453,
-      "f1-score": 0.8797754347528413,
-      "support": 7356.0
+      "precision": 0.9286330108247917,
+      "recall": 0.8757000903342367,
+      "f1-score": 0.9013901157654935,
+      "support": 11070.0
     },
     "Debt collection": {
-      "precision": 0.8286703970157208,
-      "recall": 0.7857503789792825,
-      "f1-score": 0.8066398651277396,
-      "support": 3958.0
+      "precision": 0.73504562352146,
+      "recall": 0.747165922363449,
+      "f1-score": 0.7410562180579217,
+      "support": 2911.0
     },
     "Money transfer, virtual currency, or money service": {
-      "precision": 0.7196581196581197,
-      "recall": 0.7111486486486487,
-      "f1-score": 0.7153780798640612,
-      "support": 1184.0
+      "precision": 0.7209580838323353,
+      "recall": 0.7082352941176471,
+      "f1-score": 0.714540059347181,
+      "support": 850.0
     },
     "Mortgage": {
-      "precision": 0.86,
-      "recall": 0.9127358490566038,
-      "f1-score": 0.88558352402746,
-      "support": 848.0
+      "precision": 0.8134206219312602,
+      "recall": 0.906934306569343,
+      "f1-score": 0.8576358930112166,
+      "support": 548.0
     },
     "Payday loan, title loan, personal loan, or advance loan": {
-      "precision": 0.5407801418439716,
-      "recall": 0.613682092555332,
-      "f1-score": 0.5749293119698398,
-      "support": 497.0
+      "precision": 0.5079726651480638,
+      "recall": 0.6371428571428571,
+      "f1-score": 0.5652724968314322,
+      "support": 350.0
     },
     "Prepaid card": {
-      "precision": 0.5377358490566038,
-      "recall": 0.59375,
-      "f1-score": 0.5643564356435643,
-      "support": 192.0
+      "precision": 0.5697674418604651,
+      "recall": 0.593939393939394,
+      "f1-score": 0.5816023738872403,
+      "support": 165.0
     },
     "Student loan": {
-      "precision": 0.789010989010989,
-      "recall": 0.8271889400921659,
-      "f1-score": 0.8076490438695163,
-      "support": 434.0
+      "precision": 0.6840579710144927,
+      "recall": 0.8166089965397924,
+      "f1-score": 0.7444794952681388,
+      "support": 289.0
     },
     "Vehicle loan or lease": {
-      "precision": 0.7164366373902133,
-      "recall": 0.7886740331491713,
-      "f1-score": 0.7508218277449047,
-      "support": 724.0
+      "precision": 0.6076555023923444,
+      "recall": 0.7904564315352697,
+      "f1-score": 0.6871055004508566,
+      "support": 482.0
     },
-    "accuracy": 0.8147723305570794,
+    "accuracy": 0.8247893258426966,
     "macro avg": {
-      "precision": 0.7428129718694073,
-      "recall": 0.7685406517409827,
-      "f1-score": 0.7549326177091362,
-      "support": 20051.0
+      "precision": 0.7014410398438035,
+      "recall": 0.7625949700160695,
+      "f1-score": 0.7288887086300149,
+      "support": 19936.0
     },
     "weighted avg": {
-      "precision": 0.816877779998321,
-      "recall": 0.8147723305570794,
-      "f1-score": 0.8155009680435428,
-      "support": 20051.0
+      "precision": 0.8333230258731462,
+      "recall": 0.8247893258426966,
+      "f1-score": 0.8278411393540515,
+      "support": 19936.0
     }
   }
 }

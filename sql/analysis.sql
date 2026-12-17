@@ -8,8 +8,8 @@ SELECT * FROM ranked WHERE rnk<=3 ORDER BY product,rnk;
 WITH annual AS (
   SELECT EXTRACT(YEAR FROM date_received) AS yr, product, COUNT(*) AS cases
   FROM complaints
-  WHERE EXTRACT(QUARTER FROM date_received) = 1
-    AND EXTRACT(YEAR FROM date_received) IN (2025, 2026)
+  WHERE EXTRACT(QUARTER FROM date_received) = 4
+    AND EXTRACT(YEAR FROM date_received) IN (2024, 2025)
   GROUP BY 1, 2
 ), mix AS (
   SELECT *, 100.0 * cases / SUM(cases) OVER (PARTITION BY yr) AS share
