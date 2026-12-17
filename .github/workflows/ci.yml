@@ -1,0 +1,14 @@
+name: ComplaintIQ
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt pytest pandas pyarrow
+      - run: python -m src.restore && python -m pytest -q
+      - run: docker build -t complaintiq .

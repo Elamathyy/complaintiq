@@ -1,0 +1,4 @@
+* text=auto eol=lf
+artifacts/model.* binary
+*.png binary
+*.mp4 binary

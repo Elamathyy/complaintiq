@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: complaintiq-elamathy
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

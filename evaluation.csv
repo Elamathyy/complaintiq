@@ -1,0 +1,26 @@
+complaint_id,prior_omission,revised_omission,revised_missing_detail,invented_fact,reviewer
+8151898,1,1,FTC filing,0,AI assisted
+8151367,1,0,,0,AI assisted
+8141537,1,1,Fraudulent inquiries,0,AI assisted
+8146336,1,1,Payment history,0,AI assisted
+8151955,1,1,FTC filing,0,AI assisted
+8150321,1,1,Access to credit,0,AI assisted
+8150285,1,1,Access to credit,0,AI assisted
+8152485,0,0,,0,AI assisted
+8144903,0,0,,0,AI assisted
+8151932,1,1,Denial and missing explanation,0,AI assisted
+8149306,1,1,Permission to publish,0,AI assisted
+8172639,1,1,Denial of delinquency,0,AI assisted
+8175876,1,1,Unable to reach issuer,0,AI assisted
+8150714,1,0,,0,AI assisted
+8153790,1,1,Planned legal action,0,AI assisted
+8159579,0,0,,0,AI assisted
+8151949,1,1,Tax default persists,0,AI assisted
+8159296,1,1,Planned legal action,0,AI assisted
+8161850,1,1,Planned legal action,0,AI assisted
+8155099,0,0,,0,AI assisted
+8154779,0,0,,0,AI assisted
+8160908,0,0,,0,AI assisted
+8155053,0,0,,0,AI assisted
+8161276,1,1,Promised timeline,0,AI assisted
+8181371,0,0,,0,AI assisted

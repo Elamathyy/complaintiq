@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComplaintIQ · Complaint intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#152f33;font:16px/1.55 system-ui,sans-serif}header{background:#102f34;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:750;font-size:23px;letter-spacing:-1px}.brand span{color:#9ae9bf}
+nav,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.line{justify-content:space-between}
+button,select,a{font:inherit;font-weight:550;border-radius:9px;cursor:pointer;padding:10px 15px;border:1px solid #dbe2df;background:white;color:#145650;text-decoration:none}
+nav button,header a{background:none;color:#c2d6d6;border:0;font-size:14px}
+nav button:hover,nav .active{background:#285056;color:white}
+main{max-width:1360px;margin:auto;padding:28px 5%}
+h1,h2,p{margin:0}h1{letter-spacing:-1.6px;font-size:clamp(28px,3.2vw,42px)}h2{font-size:18px;letter-spacing:-.4px;margin-bottom:10px}
+p,small{color:#576c6e}small{font-size:14px}small.tag{color:#147764;font-weight:bold;font-size:12px;letter-spacing:1.5px}
+.grid,.split{display:grid;gap:18px;margin:20px 0;grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1.45fr 1fr}
+article{border:1px solid #dfe6e1;background:white;min-width:0;border-radius:16px;padding:23px;overflow-wrap:anywhere}
+b{display:block;font-size:34px;letter-spacing:-1.3px}.grid article:first-child{background:#12564f;color:white}.grid article:first-child small{color:#d3f2e4}
+select{max-width:100%;width:310px}
+.bar{background:#ecf1ee;border-radius:6px;margin:6px 0 14px}.bar i{display:block;height:8px;background:#299680;border-radius:6px}.bar i.alt{background:#df905b}
+svg{width:100%;display:block;margin-top:16px}
+textarea{width:100%;resize:vertical;border-radius:12px;border:1px solid #acbfb9;padding:16px;font:inherit;min-height:185px;margin:10px 0}
+.primary{background:#116257;color:white}button:hover{filter:brightness(.95)}
+.note{margin:18px 0 0;padding:15px;background:#edf6ef;border-radius:12px;color:#245347}
+[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:10px 5px;border-bottom:1px solid #e6eae8}td:first-child,th:first-child{text-align:left}#error{color:#a42f11}footer{margin:24px 0;border-top:1px solid #dce5e0;padding:16px 0;font-size:14px;color:#526765}
+@media(max-width:820px){.grid,.split{grid-template-columns:1fr;gap:12px}nav{order:3;width:100%}nav button{padding:8px}article{padding:16px}table{font-size:13px}select{width:100%}header a{padding:5px}}
+</style>
+<header><div class="brand">◈ &nbsp;Complaint<span>IQ</span></div><nav><button class="active">Overview</button><button>Try a case</button><button>Model report</button></nav><a href="/docs">API docs ↗</a></header>
+<main><p id="error" role="alert"></p>
+<section>
+<small class="tag">CONSUMER FINANCE &nbsp; / &nbsp; CFPB SAMPLE</small>
+<div class="line"><h1>Complaint overview</h1><select aria-label="Filter by product" id="product"><option value="">All products</option></select></div>
+<p id="range">Loading records…</p><div id="metrics" class="grid"></div>
+<div class="split"><article><h2>Monthly volume</h2><small>Published narratives · hover over a month for its count</small><div id="chart"></div><div class="note">Gray marks no observations. Orange marks the last included month. Publication delays can affect recent counts. Compare sample counts cautiously.</div></article>
+<article><h2>Most reported issues</h2><div id="issues"></div></article></div>
+<article style="margin-bottom:20px"><div class="line"><h2>What changed?</h2><small>January–March 2025 vs January–March 2026</small></div>
+<p id="shift"></p><div style="overflow:auto"><table><thead><tr><th>Product</th><th>2025 cases</th><th>2026 cases</th><th>2025 share</th><th>2026 share</th><th>Shift (pp)</th></tr></thead><tbody id="compare"></tbody></table></div>
+<small>Shares use the full sample in each quarter. A percentage point (pp) is the difference between two percentages. Changes in publication and reporting can affect both periods.</small></article>
+<article><div class="line"><h2>Product breakdown</h2><a id="download" download="monthly.csv">Export months ↓</a></div><div id="mix"></div></article>
+</section>
+<section hidden><small class="tag">TRIAGE WORKSPACE</small><h1>Try a case</h1><p>Use fictional text only. The server processes it without storing it.</p>
+<div class="split"><article><h2>Customer narrative</h2><textarea aria-label="Complaint narrative" minlength="20" maxlength="5000" id="input">I paid off my credit card balance last month. The issuer charged another late fee and refused to reverse it. I want the fee refunded.</textarea>
+<div class="line"><button id="example">Another example</button><button class="primary" id="run">Analyze complaint →</button></div><p id="status" role="status"></p></article>
+<article id="output"><h2>Routing suggestion</h2><p>Analyze the narrative to see the three leading products and a short extract.</p></article></div><div id="matches"></div></section>
+<section hidden><small class="tag">TIME-BASED EVALUATION</small><h1>Model report</h1><p id="split"></p><div class="grid" id="scores"></div>
+<article><h2>Performance by product</h2><div style="overflow:auto"><table><thead><tr><th>Product</th><th>Precision</th><th>Recall</th><th>F1</th><th>Cases</th></tr></thead><tbody id="report"></tbody></table></div>
+<div class="note">TF-IDF unigrams and bigrams feed a class-weighted logistic regression. Macro F1 weights each product equally. Scores below 60% prompt a manual check. Scores are uncalibrated and unfamiliar complaints can be misrouted.</div></article></section>
+<footer>Source · CFPB Consumer Complaint Database, selected public narrative records. Complaint counts do not measure market share or misconduct. Timely response does not imply resolution.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US'),pct=n=>(n*100).toFixed(1)+'%'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const metric=(a,b)=>'<article><small>'+a+'</small><b>'+b+'</b></article>'
+const bar=(a,b,f,alt='')=>'<div class="line"><span>'+esc(a)+'</span><strong>'+b+'</strong></div><div class="bar"><i class="'+alt+'" style="width:'+100*f+'%"></i></div>'
+const group=(rows,key)=>{const m=new Map();for(const r of rows)m.set(r[key],(m.get(r[key])||0)+r.total);return [...m].sort((a,b)=>b[1]-a[1])}
+const tabs=[...document.querySelectorAll('nav button')]
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>t.classList.toggle('active',j===i));document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)})
+async function api(path,text){
+ const r=await fetch('/'+path,text?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}:{})
+ if(!r.ok)throw Error('Unable to load '+path+'. Please retry.')
+ return r.json()
+}
+async function start(){
+ const [rows,m,health]=await Promise.all(['analytics','metrics','health'].map(x=>api(x)))
+ const select=$('#product')
+ for(const [p] of group(rows,'product'))select.add(new Option(p,p))
+ function draw(){
+ const d=rows.filter(r=>!select.value||r.product===select.value)
+ const counts=new Map(group(d,'month')),months=[]
+ const dates=rows.map(r=>r.month).sort()
+ const cursor=new Date(dates[0]+'-01T00:00:00Z')
+ while(cursor.toISOString().slice(0,7)<=dates.at(-1)){
+   const key=cursor.toISOString().slice(0,7)
+   months.push([key,counts.get(key)??null])
+   cursor.setUTCMonth(cursor.getUTCMonth()+1)
+ }
+ const count=d.reduce((s,r)=>s+r.total,0),yes=d.reduce((s,r)=>s+r.yes,0)
+ const issues=group(d,'issue'),mix=group(d,'product')
+ const quarter=year=>rows.filter(r=>r.month>=year+'-01'&&r.month<=year+'-03')
+ const series=['2025','2026'].map(y=>new Map(group(quarter(y),'product')))
+ const totals=series.map(q=>[...q.values()].reduce((a,b)=>a+b,0))
+ const changes=mix.map(([name])=>{
+   const [a,b]=series.map(q=>q.get(name)||0)
+   const x=a/totals[0],y=b/totals[1]
+   return {name,a,b,x,y,delta:(y-x)*100}
+ }).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))
+ const lead=changes[0]
+ $('#shift').textContent=lead.name+' moved from '+pct(lead.x)+' to '+pct(lead.y)+' of sampled complaints. Compare issue types before changing staffing.'
+ $('#compare').innerHTML=changes.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.a)+'</td><td>'+fmt(r.b)+'</td><td>'+pct(r.x)+'</td><td>'+pct(r.y)+'</td><td>'+(r.delta>0?'+':'')+r.delta.toFixed(2)+'</td></tr>').join('')
+ $('#range').textContent=months[0][0]+' to '+months.at(-1)[0]+' · '+mix.length+' product categories'
+ $('#metrics').innerHTML=metric('Complaint narratives',fmt(count))+metric('Timely response',pct(yes/count))+metric('Distinct issues',issues.length)
+ $('#issues').innerHTML=issues.slice(0,5).map(([k,n])=>bar(k,fmt(n),n/issues[0][1],'alt')).join('')
+ $('#mix').innerHTML=mix.map(([k,n])=>bar(k,fmt(n)+' · '+pct(n/count),n/count)).join('')
+ const peak=Math.max(...months.map(p=>p[1])),step=550/months.length
+ let chart='<svg viewBox="0 0 620 290" role="img" aria-label="Monthly complaint counts">'
+ for(let j=0;j<=4;j++)chart+='<text x="55" y="'+(245-j*55)+'" text-anchor="end" fill="#536565">'+fmt(Math.round(peak*j/4))+'</text><path stroke="#e6ecea" d="M60 '+(240-j*55)+'h550"/>'
+ months.forEach(([month,n],i)=>{const x=60+i*step,h=n/peak*220
+ chart+='<rect rx="3" x="'+x+'" y="'+(n===null?20:240-h)+'" width="'+step*.78+'" height="'+(n===null?220:h)+'" fill="'+(n===null?'#e5eae9':i===months.length-1?'#e99a64':'#288979')+'"><title>'+month+' · '+(n===null?'No observations':fmt(n))+'</title></rect>'
+ if(i%Math.ceil(months.length/5)===0)chart+='<text x="'+x+'" y="266" fill="#536565">'+month+'</text>'
+ })
+ $('#chart').innerHTML=chart+'</svg>'
+ $('#download').href='data:text/csv;charset=utf-8,'+encodeURIComponent('month,count\n'+months.join('\n'))
+ }
+ select.onchange=draw;draw()
+ $('#scores').innerHTML=metric('Classifier macro F1',m.macro_f1.toFixed(3))+metric('Majority baseline',m.baseline.toFixed(3))+metric('Test records',fmt(m.testing))
+ $('#split').textContent=fmt(m.training)+' earlier records used for training · Testing from '+m.cutoff
+ $('#report').innerHTML=Object.entries(m.report).filter(([k])=>!['accuracy','macro avg','weighted avg'].includes(k)).map(([k,v])=>'<tr><td>'+esc(k)+'</td>'+[v.precision,v.recall,v['f1-score']].map(x=>'<td>'+pct(x)+'</td>').join('')+'<td>'+fmt(v.support)+'</td></tr>').join('')
+ const examples=[$('#input').value,'A collection agency keeps calling me about a debt I do not owe. I requested proof of the debt but no one replied.','My mortgage servicer put my payment into the wrong escrow account. I need a corrected statement.']
+ let index=0
+ $('#example').onclick=()=>{$('#input').value=examples[++index%examples.length];$('#input').oninput()}
+ $('#input').oninput=()=>{$('#output').textContent='Ready for analysis';$('#matches').textContent=''}
+ $('#run').onclick=async()=>{
+ const text=$('#input').value.trim()
+ if(text.length<20){$('#status').textContent='Enter at least 20 characters.';return}
+ $('#run').disabled=$('#input').disabled=$('#example').disabled=true
+ $('#status').textContent='Analyzing…'
+ try{
+ const [p,s]=await Promise.all([api('predict',text),api('summarize',text)])
+ $('#output').innerHTML='<h2>'+ (p.needs_review?'Manual review recommended':'Suggested route')+'</h2>'+p.ranking.map(r=>bar(r.label,pct(r.score),r.score)).join('')+'<h2>Summary · extractive</h2><p>'+esc(s.summary)+'</p><small>Check the original for missing details before routing.</small>'
+ $('#status').textContent=(health.semantic_search||health.lexical_search)?'Finding similar complaints…':'No search index loaded.'
+ if(health.semantic_search||health.lexical_search){const hits=await api('similar',text);$('#matches').innerHTML='<h2>Similar cases · '+(health.semantic_search?'MiniLM':'TF-IDF · issues only')+'</h2><div class="grid">'+hits.map(h=>'<article><small>#'+h.id+' · cosine '+h.score.toFixed(3)+'</small><h2>'+esc(h.product)+'</h2>'+esc(h.text)+'</article>').join('')+'</div>';$('#status').textContent=hits.length?'':'No overlapping terms.'}
+ }catch(e){$('#status').textContent=e.message}finally{$('#run').disabled=$('#input').disabled=$('#example').disabled=false}
+ }
+}
+start().catch(e=>$('#error').textContent=e.message)
+</script></html>
