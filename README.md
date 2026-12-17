@@ -1,5 +1,9 @@
 # ComplaintIQ
 
+[Open the live dashboard](https://complaintiq-elamathy.onrender.com) · [API documentation](https://complaintiq-elamathy.onrender.com/docs)
+
+The free Render service may take a minute to wake up. Use fictional complaints only.
+
 Which product queue should handle this complaint? ComplaintIQ suggests a route, highlights uncertain predictions, extracts two sentences and lets analysts explore complaint patterns.
 
 [Two-minute silent screen tour](demo.mp4) · [Five findings](INSIGHTS.md) · [Evaluation](results.json) · [Error review](ERRORS.md)
